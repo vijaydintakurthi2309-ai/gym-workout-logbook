@@ -1,19 +1,27 @@
-
 <!DOCTYPE html>
-<html>
-<head><title>Student Info</title></head>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Workout Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
 <body>
-<h2>Student Info</h2>
-<div th:if="${student != null}">
-    <p><b>Roll No:</b> <span th:text="${student.rollNo}"></span></p>
-    <p><b>Name:</b> <span th:text="${student.name}"></span></p>
-    <p><b>Semester:</b> <span th:text="${student.semester}"></span></p>
-    <p><b>CGPA:</b> <span th:text="${student.cgpa}"></span></p>
-    <p><b>Phone:</b> <span th:text="${student.phoneNumber}"></span></p>
+
+<h2>Workout Details</h2>
+
+<div th:if="${workout != null}">
+    <p><b>Workout ID:</b> <span th:text="${workout.id}"></span></p>
+    <p><b>Exercise:</b> <span th:text="${workout.exerciseName}"></span></p>
+    <p><b>Date:</b> <span th:text="${workout.workoutDate}"></span></p>
+    <p><b>Sets:</b> <span th:text="${workout.sets}"></span></p>
+    <p><b>Reps:</b> <span th:text="${workout.reps}"></span></p>
+    <p><b>Weight (kg):</b> <span th:text="${workout.weightKg}"></span></p>
 </div>
-<div th:if="${student == null}">
-    <p>No student found.</p>
+
+<div th:if="${workout == null}">
+    <p>Workout not found.</p>
 </div>
-<a href="/">Back</a>
+<a th:href="@{/edit/{id}(id=${workout.id})}">Edit Workout</a>
+<a href="/">Back to Home</a>
+
 </body>
 </html>

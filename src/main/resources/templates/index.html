@@ -1,31 +1,103 @@
 
 <!DOCTYPE html>
-<html>
-<head><title>Student CRUD</title></head>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Workout Logbook</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
 <body>
-<h2>Student Management</h2>
 
-<form action="/add" method="post">
-    <input name="rollNo" placeholder="Roll No" required />
-    <input name="name" placeholder="Name" required />
-    <input name="semester" type="number" placeholder="Semester" required />
-    <input name="cgpa" type="number" step="0.01" placeholder="CGPA" required />
-    <input name="phoneNumber" placeholder="Phone Number" required />
-    <button type="submit">Add Student</button>
-</form>
+<div class="dashboard">
 
-<form action="/delete" method="post">
-    <input name="rollNo" placeholder="Roll No" required />
-    <button type="submit">Delete Student</button>
-</form>
+    <header>
+        <h1>IRON TRACK</h1>
+        <p>Your Personal Workout Logbook</p>
+    </header>
 
-<a href="/display"><button>Display All Students</button></a>
+    <section class="stats">
+        <div class="card">
+            <h3>Total Workouts</h3>
+            <h2 th:text="${workoutCount}">0</h2>
+        </div>
+        <div class="card">
+            <h3>Training Tracker</h3>
+            <h2>STAY STRONG</h2>
+        </div>
+    </section>
 
-<form action="/display/" method="get" onsubmit="event.preventDefault(); window.location='/display/' + this.rollNo.value;">
-    <input name="rollNo" placeholder="Roll No" required />
-    <button type="submit">Display One Student</button>
-</form>
+    <section>
+        <h2>Add New Workout</h2>
 
-<p th:text="${message}"></p>
+        <form action="/add" method="post">
+            <input type="text" name="exerciseName"
+                   placeholder="Exercise Name" required>
+
+            <label>Workout Date</label>
+            <input type="date" name="workoutDate" required>
+
+            <input type="number" name="sets"
+                   placeholder="Sets" min="1" required>
+
+            <input type="number" name="reps"
+                   placeholder="Reps" min="1" required>
+
+            <input type="number" name="weightKg"
+                   placeholder="Weight (kg)" min="0"
+                   step="0.5" required>
+
+            <button type="submit">+ Add Workout</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Recent Workouts</h2>
+
+        <div th:if="${#lists.isEmpty(workouts)}">
+            <p>No workouts recorded yet. Start training!</p>
+        </div>
+
+        <div th:each="w : ${workouts}" class="card">
+            <h3 th:text="${w.exerciseName}"></h3>
+            <p>Date: <span th:text="${w.workoutDate}"></span></p>
+            <p>Sets: <span th:text="${w.sets}"></span></p>
+            <p>Reps: <span th:text="${w.reps}"></span></p>
+            <p>Weight: <span th:text="${w.weightKg}"></span> kg</p>
+            <p>Workout ID: <span th:text="${w.id}"></span></p>
+        </div>
+
+        <a href="/display">View All Workouts →</a>
+    </section>
+
+    <section>
+        <h2>Find Workout</h2>
+
+        <form onsubmit="event.preventDefault();
+            window.location='/display/' + this.id.value;">
+            <input type="number" name="id"
+                   placeholder="Enter Workout ID" required>
+            <button type="submit">Find Workout</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Delete Workout</h2>
+
+        <form action="/delete" method="post">
+            <input type="number" name="id"
+                   placeholder="Enter Workout ID" required>
+            <button type="submit">Delete Workout</button>
+        </form>
+    </section>
+
+    <p th:if="${message}" th:text="${message}"></p>
+
+    <footer>
+        <p>IRON TRACK | TRAIN HARD. TRACK SMART.</p>
+    </footer>
+
+</div>
+
 </body>
 </html>

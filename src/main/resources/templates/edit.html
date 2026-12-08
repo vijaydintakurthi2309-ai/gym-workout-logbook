@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Workout</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h1>Edit Workout</h1>
+
+    <form action="/update" method="post">
+
+        <input type="hidden" name="id" th:value="${workout.id}">
+
+        <input type="text" name="exerciseName"
+               th:value="${workout.exerciseName}"
+               placeholder="Exercise Name" required>
+
+        <label>Workout Date</label>
+        <input type="date" name="workoutDate"
+               th:value="${workout.workoutDate}" required>
+
+        <input type="number" name="sets"
+               th:value="${workout.sets}"
+               placeholder="Sets" min="1" required>
+
+        <input type="number" name="reps"
+               th:value="${workout.reps}"
+               placeholder="Reps" min="1" required>
+
+        <input type="number" name="weightKg"
+               th:value="${workout.weightKg}"
+               placeholder="Weight (kg)" min="0"
+               step="0.5" required>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
